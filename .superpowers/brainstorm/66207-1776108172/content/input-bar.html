@@ -1,0 +1,105 @@
+<h2>Input bar — idle vs focused state</h2>
+<p class="subtitle">When the user taps the input, the keyboard opens. How should the bar behave?</p>
+
+<div class="split" style="gap:20px;align-items:flex-start;">
+
+  <!-- Option A -->
+  <div class="mockup" style="flex:1;">
+    <div class="mockup-header">A — Floating Pill (recommended)</div>
+    <div class="mockup-body" style="padding:0;font-family:sans-serif;">
+
+      <p style="font-size:11px;font-weight:700;color:#6366F1;padding:8px 12px 2px;margin:0;">IDLE STATE</p>
+      <div style="background:#F5F4FF;padding:8px 12px 12px;">
+        <!-- Quick chips -->
+        <div style="display:flex;gap:6px;overflow:hidden;margin-bottom:10px;">
+          <div style="background:#EDE9FE;border-radius:20px;padding:5px 10px;font-size:10px;color:#6366F1;font-weight:600;white-space:nowrap;">😴 Sleep</div>
+          <div style="background:#EDE9FE;border-radius:20px;padding:5px 10px;font-size:10px;color:#6366F1;font-weight:600;white-space:nowrap;">😊 Mood</div>
+          <div style="background:#EDE9FE;border-radius:20px;padding:5px 10px;font-size:10px;color:#6366F1;font-weight:600;white-space:nowrap;">🏃 Activity</div>
+        </div>
+        <!-- Input pill -->
+        <div style="background:#fff;border:1.5px solid #E8E4FF;border-radius:28px;padding:10px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(99,102,241,0.1);">
+          <div style="flex:1;font-size:12px;color:#9CA3AF;">Ask Vana anything…</div>
+          <div style="width:32px;height:32px;border-radius:50%;background:#E8E4FF;display:flex;align-items:center;justify-content:center;font-size:14px;">🎤</div>
+        </div>
+      </div>
+
+      <p style="font-size:11px;font-weight:700;color:#6366F1;padding:8px 12px 2px;margin:0;">FOCUSED (typing)</p>
+      <div style="background:#F5F4FF;padding:8px 12px 12px;">
+        <!-- Chips slide away, input expands -->
+        <div style="background:#fff;border:2px solid #6366F1;border-radius:20px;padding:10px 14px;display:flex;align-items:flex-end;gap:8px;box-shadow:0 4px 20px rgba(99,102,241,0.18);">
+          <div style="flex:1;">
+            <div style="font-size:12px;color:#111827;line-height:1.5;">I've been feeling really anxious about work lately and can't seem to calm down</div>
+          </div>
+          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#8B5CF6);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(99,102,241,0.45);">
+            <span style="color:#fff;font-size:16px;font-weight:700;">↑</span>
+          </div>
+        </div>
+        <div style="font-size:10px;color:#9CA3AF;text-align:right;margin-top:4px;">74 / 500</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Option B -->
+  <div class="mockup" style="flex:1;">
+    <div class="mockup-header">B — Toolbar Bar</div>
+    <div class="mockup-body" style="padding:0;font-family:sans-serif;">
+
+      <p style="font-size:11px;font-weight:700;color:#6366F1;padding:8px 12px 2px;margin:0;">IDLE STATE</p>
+      <div style="background:#fff;padding:8px 12px 12px;border-top:1px solid #F0EEFF;">
+        <!-- Quick chips scroll -->
+        <div style="display:flex;gap:6px;overflow:hidden;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #F5F3FF;">
+          <div style="background:#F5F3FF;border:1px solid #E0D9FF;border-radius:20px;padding:4px 10px;font-size:10px;color:#6366F1;white-space:nowrap;">😴 Sleep</div>
+          <div style="background:#F5F3FF;border:1px solid #E0D9FF;border-radius:20px;padding:4px 10px;font-size:10px;color:#6366F1;white-space:nowrap;">😊 Mood</div>
+          <div style="background:#F5F3FF;border:1px solid #E0D9FF;border-radius:20px;padding:4px 10px;font-size:10px;color:#6366F1;white-space:nowrap;">🏃 Activity</div>
+        </div>
+        <div style="background:#F9F8FF;border:1px solid #EDE9FE;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;font-size:12px;color:#9CA3AF;">Message Vana…</div>
+          <div style="font-size:16px;">🎤</div>
+        </div>
+      </div>
+
+      <p style="font-size:11px;font-weight:700;color:#6366F1;padding:8px 12px 2px;margin:0;">FOCUSED (typing)</p>
+      <div style="background:#fff;padding:8px 12px 12px;border-top:1px solid #F0EEFF;">
+        <!-- Chips hidden, plain input -->
+        <div style="background:#F9F8FF;border:1.5px solid #6366F1;border-radius:12px;padding:10px 12px;display:flex;align-items:flex-end;gap:8px;">
+          <div style="flex:1;font-size:12px;color:#111827;line-height:1.5;">I've been feeling really anxious about work lately and can't seem to calm down</div>
+          <div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#6366F1,#8B5CF6);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span style="color:#fff;font-size:14px;">↑</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="section" style="margin-top:20px;">
+  <h3>Keyboard behaviour — both options</h3>
+  <ul style="font-size:13px;color:#374151;line-height:2;">
+    <li>📱 Keyboard slides up → input bar lifts with it (KeyboardAvoidingView)</li>
+    <li>💬 Quick chips disappear with a fade when focused, reappear on blur</li>
+    <li>🔤 Input grows vertically up to 5 lines, then scrolls inside</li>
+    <li>🎤 Microphone icon replaces send button when input is empty</li>
+    <li>✉️ Send button pulses in on first character typed (spring animation)</li>
+    <li>📏 Character counter appears at 70% of limit (500 chars)</li>
+  </ul>
+</div>
+
+<div class="options" style="margin-top:8px;">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Floating Pill</h3>
+      <p>Elevated white pill, floats above the chat background. Expands + border glow on focus. More premium.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Toolbar Bar</h3>
+      <p>Flush bottom toolbar, rounded rect input. Feels familiar and conventional.</p>
+    </div>
+  </div>
+</div>

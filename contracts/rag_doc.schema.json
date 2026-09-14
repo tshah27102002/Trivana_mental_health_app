@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trivana.app/schemas/rag-doc.schema.json",
+  "title": "RAGDocument",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "Canonical doc format stored in DocStore and indexed into VectorDB.",
+  "required": [
+    "id",
+    "userId",
+    "docType",
+    "date",
+    "text",
+    "json",
+    "tags",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable document identifier (e.g., userId:docType:YYYYMMDD)"
+    },
+    "userId": { "type": "string", "minLength": 1 },
+    "docType": {
+      "type": "string",
+      "enum": [
+        "daily_features",
+        "daily_scores",
+        "forecast",
+        "trend_7d",
+        "trend_14d",
+        "wellness_context"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{8}$",
+      "description": "Anchor date in YYYYMMDD format"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Natural-language rendering used for embedding and retrieval"
+    },
+    "json": {
+      "type": "object",
+      "description": "Structured payload for programmatic consumption; not embedded directly"
+    },
+    "tags": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Flat metadata used for filtering (platform, quality band, etc.)"
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,144 @@
+name: Backend API Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-tests.yml'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-tests.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+
+    services:
+      mongodb:
+        image: mongo:7.0
+        env:
+          MONGO_INITDB_DATABASE: trivana-test
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.runCommand({serverStatus:1})'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        # cache: 'npm'
+        # cache-dependency-path: backend/package-lock.json
+
+    - name: Install dependencies
+      working-directory: ./backend
+      run: npm ci
+
+    - name: Create test environment file
+      working-directory: ./backend
+      run: |
+        cat << EOF > .env.test
+        NODE_ENV=test
+        PORT=5000
+        MONGODB_TEST_URI=mongodb://localhost:27017/trivana-test
+        JWT_SECRET=test-jwt-secret-key-for-testing-purposes-only
+        JWT_EXPIRE=7d
+        JWT_REFRESH_SECRET=test-refresh-secret-key-for-testing-purposes-only
+        JWT_REFRESH_EXPIRE=30d
+        CLIENT_URL=http://localhost:3000
+        RATE_LIMIT_MAX_REQUESTS=1000
+        # Email testing - use mock service
+        EMAIL_TEST_MODE=true
+        ADMIN_EMAIL=test@trivana.com
+        APP_NAME=Trivana Mental Health Test
+        EOF
+
+    - name: Wait for MongoDB
+      run: |
+        until mongosh --eval "print(\"MongoDB is ready\")" > /dev/null 2>&1; do
+          echo "Waiting for MongoDB..."
+          sleep 2
+        done
+        echo "MongoDB is ready!"
+
+    - name: Run ESLint
+      working-directory: ./backend
+      run: npm run lint
+
+    - name: Run tests
+      working-directory: ./backend
+      env:
+        NODE_ENV: test
+        MONGODB_TEST_URI: mongodb://localhost:27017/lyra-test
+        JWT_SECRET: test-jwt-secret-key-for-testing-purposes-only
+        JWT_REFRESH_SECRET: test-refresh-secret-key-for-testing-purposes-only
+        EMAIL_TEST_MODE: true
+      run: npm test
+
+    - name: Run tests with coverage
+      working-directory: ./backend
+      env:
+        NODE_ENV: test
+        MONGODB_TEST_URI: mongodb://localhost:27017/lyra-test
+        JWT_SECRET: test-jwt-secret-key-for-testing-purposes-only
+        JWT_REFRESH_SECRET: test-refresh-secret-key-for-testing-purposes-only
+        EMAIL_TEST_MODE: true
+      run: npm run test -- --coverage
+
+    - name: Upload coverage reports to Codecov
+      if: matrix.node-version == '20.x'
+      uses: codecov/codecov-action@v4
+      with:
+        directory: ./backend/coverage
+        flags: backend
+        name: backend-coverage
+        fail_ci_if_error: true
+
+    - name: Archive test results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-results-node-${{ matrix.node-version }}
+        path: |
+          backend/coverage/
+          backend/test-results.xml
+        retention-days: 30
+
+  security-audit:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Use Node.js 20.x
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20.x
+        # cache: 'npm'
+        # cache-dependency-path: backend/package-lock.json
+
+    - name: Install dependencies
+      working-directory: ./backend
+      run: npm ci
+
+    - name: Run security audit
+      working-directory: ./backend
+      run: npm audit --audit-level=high
+
+    - name: Check for outdated packages
+      working-directory: ./backend
+      run: npm outdated || true

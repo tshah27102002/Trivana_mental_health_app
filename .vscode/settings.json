@@ -1,0 +1,29 @@
+{
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.jdt.ls.vmargs": "-XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx4G -Xms100m -Xlog:disable",
+    "files.exclude": {
+        "**/api/venv": true,
+        "**/node_modules": true,
+        "**/backend/node_modules": true,
+        "**/ios/Pods": true,
+        "**/ios/build": true,
+        "**/android/.gradle": true
+    },
+    "search.exclude": {
+        "**/api/venv": true,
+        "**/node_modules": true,
+        "**/backend/node_modules": true,
+        "**/ios/Pods": true,
+        "**/ios/build": true,
+        "**/android/.gradle": true
+    },
+    "files.watcherExclude": {
+        "**/api/venv/**": true,
+        "**/node_modules/**": true,
+        "**/backend/node_modules/**": true,
+        "**/ios/Pods/**": true,
+        "**/ios/build/**": true,
+        "**/android/.gradle/**": true
+    }
+}

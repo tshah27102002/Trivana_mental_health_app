@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trivana.app/schemas/ml-raw-ingest.schema.json",
+  "title": "MLRawIngest",
+  "type": "object",
+  "description": "Server-side ingest contract for daily ML raw features. Supports either a direct mobile payload or a wrapped envelope with server metadata.",
+  "oneOf": [
+    { "$ref": "#/$defs/MobileMLRawFeatureData" },
+    { "$ref": "#/$defs/MLRawIngestEnvelope" }
+  ],
+  "$defs": {
+    "YYYYMMDD": {
+      "type": "string",
+      "pattern": "^\\d{8}$",
+      "description": "Date in YYYYMMDD format"
+    },
+    "Platform": {
+      "type": "string",
+      "enum": ["ios", "android"]
+    },
+    "MissingDataKey": {
+      "type": "string",
+      "description": "Collector-level missing category key (e.g. activity_data, location_data, sleep_data, phone_usage_data)"
+    },
+    "MobileMLRawFeatureData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "userId",
+        "date",
+        "timestamp",
+        "platform",
+        "collection_quality",
+        "missing_data",
+        "act_on_bike_ep_0",
+        "act_on_foot_ep_0",
+        "act_running_ep_0",
+        "act_still_ep_0",
+        "act_walking_ep_0",
+        "audio_convo_duration_ep_0",
+        "call_in_num",
+        "call_out_num",
+        "call_in_duration",
+        "call_out_duration",
+        "call_rate_ratio",
+        "loc_food_audio_voice",
+        "loc_home_audio_voice",
+        "loc_social_audio_voice",
+        "loc_other_dorm_audio_voice",
+        "loc_self_dorm_audio_voice",
+        "loc_study_audio_voice",
+        "loc_food_convo_duration",
+        "loc_home_convo_duration",
+        "loc_other_dorm_convo_duration",
+        "loc_social_convo_duration",
+        "loc_study_convo_duration",
+        "loc_self_dorm_convo_duration",
+        "loc_home_dur",
+        "loc_leisure_dur",
+        "loc_other_dorm_dur",
+        "loc_self_dorm_dur",
+        "loc_social_dur",
+        "loc_study_dur",
+        "loc_workout_dur",
+        "loc_home_unlock_num",
+        "loc_home_unlock_duration",
+        "loc_other_dorm_unlock_num",
+        "loc_other_dorm_unlock_duration",
+        "loc_self_dorm_unlock_num",
+        "loc_self_dorm_unlock_duration",
+        "loc_social_unlock_num",
+        "loc_social_unlock_duration",
+        "loc_study_unlock_num",
+        "loc_study_unlock_duration",
+        "sleep_duration",
+        "sleep_start",
+        "sleep_end",
+        "sleep_range",
+        "sleep_heathkit_dur",
+        "unlock_num_ep_0",
+        "unlock_duration_ep_0"
+      ],
+      "properties": {
+        "userId": { "type": "string", "minLength": 1 },
+        "date": { "$ref": "#/$defs/YYYYMMDD" },
+        "timestamp": { "type": "number", "description": "Epoch ms when this row was produced" },
+        "platform": { "$ref": "#/$defs/Platform" },
+        "collection_quality": { "type": "number", "minimum": 0, "maximum": 1 },
+        "missing_data": { "type": "array", "items": { "$ref": "#/$defs/MissingDataKey" } },
+
+        "act_on_bike_ep_0": { "type": "number" },
+        "act_on_foot_ep_0": { "type": "number" },
+        "act_running_ep_0": { "type": "number" },
+        "act_still_ep_0": { "type": "number" },
+        "act_walking_ep_0": { "type": "number" },
+
+        "audio_convo_duration_ep_0": { "type": "number" },
+
+        "call_in_num": { "type": "number" },
+        "call_out_num": { "type": "number" },
+        "call_in_duration": { "type": "number" },
+        "call_out_duration": { "type": "number" },
+        "call_rate_ratio": { "type": "number" },
+
+        "loc_food_audio_voice": { "type": "number" },
+        "loc_home_audio_voice": { "type": "number" },
+        "loc_social_audio_voice": { "type": "number" },
+        "loc_other_dorm_audio_voice": { "type": "number" },
+        "loc_self_dorm_audio_voice": { "type": "number" },
+        "loc_study_audio_voice": { "type": "number" },
+
+        "loc_food_convo_duration": { "type": "number" },
+        "loc_home_convo_duration": { "type": "number" },
+        "loc_other_dorm_convo_duration": { "type": "number" },
+        "loc_social_convo_duration": { "type": "number" },
+        "loc_study_convo_duration": { "type": "number" },
+        "loc_self_dorm_convo_duration": { "type": "number" },
+
+        "loc_home_dur": { "type": "number" },
+        "loc_leisure_dur": { "type": "number" },
+        "loc_other_dorm_dur": { "type": "number" },
+        "loc_self_dorm_dur": { "type": "number" },
+        "loc_social_dur": { "type": "number" },
+        "loc_study_dur": { "type": "number" },
+        "loc_workout_dur": { "type": "number" },
+
+        "loc_home_unlock_num": { "type": "number" },
+        "loc_home_unlock_duration": { "type": "number" },
+        "loc_other_dorm_unlock_num": { "type": "number" },
+        "loc_other_dorm_unlock_duration": { "type": "number" },
+        "loc_self_dorm_unlock_num": { "type": "number" },
+        "loc_self_dorm_unlock_duration": { "type": "number" },
+        "loc_social_unlock_num": { "type": "number" },
+        "loc_social_unlock_duration": { "type": "number" },
+        "loc_study_unlock_num": { "type": "number" },
+        "loc_study_unlock_duration": { "type": "number" },
+
+        "sleep_duration": { "type": "number" },
+        "sleep_start": { "type": "number" },
+        "sleep_end": { "type": "number" },
+        "sleep_range": { "type": "number" },
+        "sleep_heathkit_dur": { "type": "number" },
+
+        "unlock_num_ep_0": { "type": "number" },
+        "unlock_duration_ep_0": { "type": "number" }
+      }
+    },
+    "MLRawIngestEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receivedAt", "source", "timezoneOffsetMinutes", "payload"],
+      "properties": {
+        "receivedAt": { "type": "string", "format": "date-time" },
+        "source": {
+          "type": "string",
+          "enum": ["single", "batch", "backfill", "unknown"]
+        },
+        "appVersion": { "type": "string" },
+        "platform": { "$ref": "#/$defs/Platform" },
+        "timezoneOffsetMinutes": {
+          "type": "number",
+          "minimum": -840,
+          "maximum": 840,
+          "description": "Offset minutes from UTC for the device at time of upload"
+        },
+        "payload": { "$ref": "#/$defs/MobileMLRawFeatureData" }
+      }
+    }
+  }
+}

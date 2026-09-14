@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "backend/server.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "backend/server.js"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/daily-quests",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/weekly-quests",
+      "schedule": "0 0 * * 1"
+    },
+    {
+      "path": "/api/cron/update-leaderboards",
+      "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/cron/check-streaks",
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/cron/reset-daily-leaderboard",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/reset-weekly-leaderboard",
+      "schedule": "0 0 * * 1"
+    },
+    {
+      "path": "/api/cron/reset-monthly-leaderboard",
+      "schedule": "0 0 1 * *"
+    }
+  ],
+  "env": {
+    "NODE_ENV": "production"
+  }
+}

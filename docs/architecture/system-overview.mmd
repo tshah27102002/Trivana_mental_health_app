@@ -1,0 +1,161 @@
+flowchart TB
+    User[Student / User]
+
+    subgraph Mobile["Mobile Client: React Native App"]
+        subgraph UI["Feature and Interaction Layer"]
+            Auth[Auth and Onboarding]
+            Home[Dashboard, Mood Check,<br/>Progress and Recommendations]
+            Chat[Vana Chat]
+            Journal[Standard, Gratitude,<br/>Therapeutic and Advanced Journal]
+            Mind[Breathing, Meditation,<br/>Mindful Walking]
+            Goals[Goals and Habits]
+            Rewards[Rewards, Quests,<br/>Achievements and Leaderboard]
+            Profile[Profile, Permissions,<br/>History and Settings]
+            Tracking[Tracking and ML Dashboard]
+        end
+
+        subgraph AppCore["Application Orchestration"]
+            Nav[RootNavigator and MainNavigator]
+            Providers[Auth, Theme, Speech,<br/>DataCollection, Goals,<br/>Rewards and WellnessCard Providers]
+            Notify[GoalNotificationService<br/>and Notifee]
+        end
+
+        subgraph Sensing["Passive Sensing and Data Capture"]
+            HealthOS[HealthKit / Health Connect]
+            ActivityRec[Activity Recognition]
+            LocationCat[Location Categorization]
+            PhoneUsage[Unlocks, Screen Time,<br/>Top Apps]
+            CallLogs[Call Log Tracker]
+            SleepTrack[Smart Sleep Tracker]
+            Background[ContinuousTrackingService and<br/>ImprovedBackgroundCollectionService]
+        end
+
+        subgraph LocalData["On-device Persistence"]
+            Keychain[Secure Token Store]
+            AsyncStore[AsyncStorage]
+            SQLite[(Unified SQLite Database)]
+            ModelFiles[(Qwen GGUF and MiniLM ONNX Files)]
+        end
+
+        subgraph AI["On-device AI and Personalization"]
+            Summaries[DataSummarizationService]
+            IndexMgr[RAGIndexManager]
+            Embed[SemanticEmbeddingService<br/>ONNX MiniLM or TF-IDF fallback]
+            VectorDB[OnDeviceRAGService]
+            ContextBuilder[DataContextBuilder]
+            Qwen[QwenModelService<br/>Qwen2.5-3B via llama.rn]
+            Wellness[WellnessProbe and<br/>WellnessCardGenerator]
+        end
+
+        subgraph Predict["Predictive ML Client"]
+            Collector[UnifiedMLDataCollector]
+            Predictor[MLPredictionService]
+        end
+    end
+
+    subgraph Cloud["Cloud Services"]
+        subgraph Backend["Node.js / Express Backend on Vercel"]
+            AuthAPI[Auth and Users]
+            CareAPI[Assessments, Dashboard,<br/>Crisis and Therapy]
+            JournalAPI[Journal and Therapeutic Journal]
+            GoalAPI[Goals, Rewards,<br/>Quests and Leaderboards]
+            Cron[Cron and Reward Jobs]
+        end
+
+        Mongo[(MongoDB)]
+        Email[Email Gateway]
+
+        subgraph MLAPI["FastAPI ML Service on Render"]
+            HealthEP[/Health and Sample Endpoints/]
+            Stage1[Stage 1:<br/>18 raw features to 5 activity scores]
+            Stage2[Stage 2:<br/>4-day history to PHQ-4 category]
+            Artifacts[(Scaler, weight PKLs,<br/>XGBoost and preprocessor)]
+        end
+    end
+
+    subgraph External["Platform and External Dependencies"]
+        OS[Android / iOS sensors,<br/>permissions and background APIs]
+        HF[Model distribution source<br/>for Qwen and MiniLM]
+    end
+
+    User --> Nav
+    Providers --> Nav
+    Nav --> Auth
+    Nav --> Home
+    Nav --> Chat
+    Nav --> Journal
+    Nav --> Mind
+    Nav --> Goals
+    Nav --> Rewards
+    Nav --> Profile
+    Nav --> Tracking
+
+    OS --> HealthOS
+    OS --> ActivityRec
+    OS --> LocationCat
+    OS --> PhoneUsage
+    OS --> CallLogs
+    OS --> SleepTrack
+
+    HealthOS --> Background
+    ActivityRec --> Background
+    LocationCat --> Background
+    PhoneUsage --> Background
+    CallLogs --> Background
+    SleepTrack --> Background
+
+    Background --> SQLite
+    Background --> AsyncStore
+    Journal --> SQLite
+    Mind --> SQLite
+    Home --> SQLite
+    Tracking --> SQLite
+    Auth --> Keychain
+    Auth --> AsyncStore
+
+    HF --> ModelFiles
+    ModelFiles --> Qwen
+    ModelFiles --> Embed
+
+    SQLite --> Summaries
+    AsyncStore --> Summaries
+    Summaries --> IndexMgr --> VectorDB
+    Embed --> VectorDB
+    SQLite --> ContextBuilder
+    AsyncStore --> ContextBuilder
+    VectorDB --> ContextBuilder
+    ContextBuilder --> Qwen
+    Qwen --> Chat
+    ContextBuilder --> Wellness
+    Qwen --> Wellness
+    Wellness --> Home
+    Wellness --> Journal
+    Wellness --> Mind
+
+    Collector --> Background
+    Collector --> AsyncStore
+    Predictor --> AsyncStore
+    Predictor --> SQLite
+    Predictor --> Stage1
+    Predictor --> Stage2
+    Artifacts --> Stage1
+    Artifacts --> Stage2
+    Stage1 --> Predictor
+    Stage2 --> Predictor
+    Tracking --> Predictor
+
+    Goals --> Notify
+
+    Auth <--> AuthAPI
+    Profile <--> AuthAPI
+    Home <--> CareAPI
+    Journal <--> JournalAPI
+    Goals <--> GoalAPI
+    Rewards <--> GoalAPI
+
+    AuthAPI --> Mongo
+    CareAPI --> Mongo
+    JournalAPI --> Mongo
+    GoalAPI --> Mongo
+    Cron --> Mongo
+    AuthAPI --> Email

@@ -1,0 +1,153 @@
+<h2>Message bubble style</h2>
+<p class="subtitle">Warm & Light theme, Frosted Pill header, Floating Pill input — which bubble treatment?</p>
+
+<div class="cards">
+
+  <!-- Option A: Soft Cloud -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:0;overflow:hidden;border-radius:8px 8px 0 0;">
+      <div style="background:#F8F7FF;padding:14px 12px;font-family:sans-serif;min-height:200px;">
+
+        <!-- Vana bubble -->
+        <div style="display:flex;gap:8px;margin-bottom:10px;align-items:flex-end;">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(99,102,241,0.35);">✦</div>
+          <div style="background:#fff;border-radius:18px 18px 18px 4px;padding:10px 13px;font-size:11.5px;color:#1F2937;max-width:78%;box-shadow:0 2px 12px rgba(0,0,0,0.07);line-height:1.5;">
+            Hi! How are you feeling today? I'm here to listen 🌸
+          </div>
+        </div>
+
+        <!-- User bubble -->
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+          <div style="background:linear-gradient(135deg,#6366F1,#8B5CF6);border-radius:18px 18px 4px 18px;padding:10px 13px;font-size:11.5px;color:#fff;max-width:78%;box-shadow:0 4px 14px rgba(99,102,241,0.38);line-height:1.5;">
+            I've been feeling stressed about work
+          </div>
+        </div>
+
+        <!-- Vana multi-line -->
+        <div style="display:flex;gap:8px;margin-bottom:8px;align-items:flex-end;">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(99,102,241,0.35);">✦</div>
+          <div style="background:#fff;border-radius:18px 18px 18px 4px;padding:10px 13px;font-size:11.5px;color:#1F2937;max-width:78%;box-shadow:0 2px 12px rgba(0,0,0,0.07);line-height:1.5;">
+            I hear you — work stress can really weigh on you. Would you like to try a quick breathing exercise, or would talking through it help more? 💜
+          </div>
+        </div>
+
+        <!-- Typing indicator -->
+        <div style="display:flex;gap:8px;align-items:flex-end;">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(99,102,241,0.35);">✦</div>
+          <div style="background:#fff;border-radius:18px 18px 18px 4px;padding:10px 16px;box-shadow:0 2px 12px rgba(0,0,0,0.07);display:flex;gap:4px;align-items:center;">
+            <div style="width:6px;height:6px;border-radius:50%;background:#C4B5FD;"></div>
+            <div style="width:6px;height:6px;border-radius:50%;background:#A78BFA;"></div>
+            <div style="width:6px;height:6px;border-radius:50%;background:#7C3AED;"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Soft Cloud</h3>
+      <p>Pure white AI bubbles, glossy purple gradient user bubbles. Clean drop-shadow for depth. Typing dots animate in a white cloud. Safe, familiar, highly readable.</p>
+    </div>
+  </div>
+
+  <!-- Option B: Tinted Contrast -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:0;overflow:hidden;border-radius:8px 8px 0 0;">
+      <div style="background:#F3F2FF;padding:14px 12px;font-family:sans-serif;min-height:200px;">
+
+        <!-- Vana bubble -->
+        <div style="display:flex;gap:8px;margin-bottom:10px;align-items:flex-end;">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(99,102,241,0.35);">✦</div>
+          <div style="background:#EDEAFF;border:1px solid #DDD6FE;border-radius:18px 18px 18px 4px;padding:10px 13px;font-size:11.5px;color:#3730A3;max-width:78%;line-height:1.5;">
+            Hi! How are you feeling today? I'm here to listen 🌸
+          </div>
+        </div>
+
+        <!-- User bubble -->
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+          <div style="background:linear-gradient(135deg,#6366F1,#8B5CF6);border-radius:18px 18px 4px 18px;padding:10px 13px;font-size:11.5px;color:#fff;max-width:78%;box-shadow:0 4px 14px rgba(99,102,241,0.38);line-height:1.5;">
+            I've been feeling stressed about work
+          </div>
+        </div>
+
+        <!-- Vana multi-line -->
+        <div style="display:flex;gap:8px;margin-bottom:8px;align-items:flex-end;">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(99,102,241,0.35);">✦</div>
+          <div style="background:#EDEAFF;border:1px solid #DDD6FE;border-radius:18px 18px 18px 4px;padding:10px 13px;font-size:11.5px;color:#3730A3;max-width:78%;line-height:1.5;">
+            I hear you — work stress can really weigh on you. Would you like to try a quick breathing exercise, or talking through it more? 💜
+          </div>
+        </div>
+
+        <!-- Typing indicator -->
+        <div style="display:flex;gap:8px;align-items:flex-end;">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(99,102,241,0.35);">✦</div>
+          <div style="background:#EDEAFF;border:1px solid #DDD6FE;border-radius:18px 18px 18px 4px;padding:10px 16px;display:flex;gap:4px;align-items:center;">
+            <div style="width:6px;height:6px;border-radius:50%;background:#A78BFA;"></div>
+            <div style="width:6px;height:6px;border-radius:50%;background:#7C3AED;"></div>
+            <div style="width:6px;height:6px;border-radius:50%;background:#6366F1;"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Tinted Lavender</h3>
+      <p>Soft lavender AI bubbles (#EDEAFF) with deep indigo text. Keeps the purple brand throughout without heavy contrast. Cozy and on-theme. User bubble stays gradient.</p>
+    </div>
+  </div>
+
+  <!-- Option C: Borderless Minimal -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:0;overflow:hidden;border-radius:8px 8px 0 0;">
+      <div style="background:#FAF9FF;padding:14px 12px;font-family:sans-serif;min-height:200px;">
+
+        <!-- Date separator -->
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <div style="flex:1;height:1px;background:#EDE9FE;"></div>
+          <div style="font-size:10px;color:#A78BFA;font-weight:500;">Today</div>
+          <div style="flex:1;height:1px;background:#EDE9FE;"></div>
+        </div>
+
+        <!-- Vana bubble -->
+        <div style="display:flex;gap:8px;margin-bottom:10px;align-items:flex-end;">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(99,102,241,0.35);">✦</div>
+          <div style="background:#FFFFFF;border-radius:4px 18px 18px 18px;padding:10px 13px;font-size:11.5px;color:#1F2937;max-width:78%;box-shadow:0 1px 6px rgba(99,102,241,0.12);line-height:1.5;">
+            Hi! How are you feeling today? I'm here to listen 🌸
+          </div>
+        </div>
+
+        <!-- User bubble -->
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+          <div style="background:linear-gradient(135deg,#6366F1,#8B5CF6);border-radius:18px 4px 18px 18px;padding:10px 13px;font-size:11.5px;color:#fff;max-width:78%;box-shadow:0 4px 14px rgba(99,102,241,0.38);line-height:1.5;">
+            I've been feeling stressed about work
+          </div>
+        </div>
+
+        <!-- Vana multi-line -->
+        <div style="display:flex;gap:8px;margin-bottom:8px;align-items:flex-end;">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(99,102,241,0.35);">✦</div>
+          <div style="background:#FFFFFF;border-radius:4px 18px 18px 18px;padding:10px 13px;font-size:11.5px;color:#1F2937;max-width:78%;box-shadow:0 1px 6px rgba(99,102,241,0.12);line-height:1.5;">
+            I hear you — work stress is real. Would you like a quick breathing exercise, or shall we talk through it? 💜
+          </div>
+        </div>
+
+        <!-- Typing indicator -->
+        <div style="display:flex;gap:8px;align-items:flex-end;">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(99,102,241,0.35);">✦</div>
+          <div style="background:#fff;border-radius:4px 18px 18px 18px;padding:10px 16px;box-shadow:0 1px 6px rgba(99,102,241,0.12);display:flex;gap:4px;align-items:center;">
+            <div style="width:6px;height:6px;border-radius:50%;background:#C4B5FD;"></div>
+            <div style="width:6px;height:6px;border-radius:50%;background:#A78BFA;"></div>
+            <div style="width:6px;height:6px;border-radius:50%;background:#7C3AED;"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Squircle Clean</h3>
+      <p>White AI bubbles with a sharp corner on the avatar side (like iMessage). Ultra-minimal shadow, date separators in purple. Feels native and polished.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:16px;">All show the typing indicator (animated dots) Vana uses while generating a response.</p>

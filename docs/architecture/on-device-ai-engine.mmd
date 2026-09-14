@@ -1,0 +1,54 @@
+flowchart LR
+    subgraph Inputs["Inputs to the On-device AI Engine"]
+        Query[User message in RAGChatScreen]
+        Events[Activity completion events:<br/>mood check, journaling,<br/>breathing, meditation]
+        Profile[Profile, onboarding,<br/>goals and rewards state]
+        LocalState[SQLite wellness history:<br/>mood, PHQ-4, journals,<br/>mindfulness, phone use, sleep]
+    end
+
+    subgraph Retrieval["Retrieval and Context Preparation"]
+        Chunker[DataSummarizationService<br/>about 24 compact behavioral chunks]
+        Trigger[RAGIndexManager<br/>foreground, periodic and<br/>event-driven rebuilds]
+        AppKnowledge[Seeded app knowledge chunks]
+        ExecuTorch[ExecutorchEmbeddingProvider]
+        Embedder[SemanticEmbeddingService<br/>MiniLM 384d or TF-IDF fallback]
+        VectorStore[OnDeviceRAGService<br/>local cosine-similarity vector store]
+        Context[DataContextBuilder<br/>essential context, alerts and<br/>top semantic retrieval results]
+    end
+
+    subgraph LLM["On-device LLM Inference"]
+        Download[RNFS and ModelDownloadContext<br/>Qwen model lifecycle]
+        Qwen[QwenModelService / llama.rn<br/>Qwen2.5-3B-Instruct]
+        Stream[Streaming token output]
+    end
+
+    subgraph Outputs["AI-driven Outputs"]
+        ChatResponse[Vana response in chat UI]
+        Probe[WellnessProbeService<br/>crisis detection, distress scoring<br/>and rate limiting]
+        Cards[WellnessCardGeneratorService]
+        Modal[WellnessCardModal and guided route]
+    end
+
+    Profile --> Chunker
+    LocalState --> Chunker
+    Chunker --> Trigger --> VectorStore
+    AppKnowledge --> VectorStore
+    ExecuTorch --> Embedder --> VectorStore
+
+    Query --> Context
+    Events --> Context
+    Profile --> Context
+    LocalState --> Context
+    VectorStore --> Context
+
+    Download --> Qwen
+    Context --> Qwen
+    Qwen --> Stream --> ChatResponse
+
+    Context --> Probe
+    Events --> Probe
+    Probe -->|crisis path: predefined card| Modal
+    Probe -->|non-crisis path| Cards
+    Context --> Cards
+    Qwen --> Cards
+    Cards --> Modal

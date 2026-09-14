@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "src/app.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/src/app.js"
+    }
+  ],
+  "env": {
+    "NODE_ENV": "production",
+    "MONGODB_URI": "mongodb+srv://admin:admin@cluster0.fffbhha.mongodb.net/Trivana-backend",
+    "JWT_SECRET": "your-super-secret-jwt-key-here-change-this-in-production",
+    "JWT_EXPIRE": "7d",
+    "JWT_REFRESH_SECRET": "your-super-secret-refresh-key-here-change-this-in-production",
+    "JWT_REFRESH_EXPIRE": "30d",
+    "GMAIL_USER": "priyanshumalaviya9@gmail.com",
+    "GMAIL_APP_PASSWORD": "prtrjhpzdzkjaldx",
+    "RESEND_API_KEY": "",
+    "FROM_EMAIL": "onboarding@resend.dev",
+    "RATE_LIMIT_MAX_REQUESTS": "100"
+  }
+}

@@ -1,0 +1,67 @@
+flowchart TB
+    subgraph Sources["Mobile sensing sources"]
+        Act[ImprovedActivityService]
+        Loc[ImprovedLocationService]
+        Unlock[ImprovedUnlockTracker]
+        Calls[ImprovedCallTracker]
+        Sleep[smartSleepTracker]
+        HK[ImprovedHealthKitService]
+    end
+
+    subgraph Mobile["On-device feature orchestration"]
+        Orchestrator[MLPredictionService]
+        Collector[UnifiedMLDataCollector]
+        Quality[Quality scoring and<br/>missing-data handling]
+        Raw35[35 raw research-aligned features]
+        Ordered18[18 ordered model features]
+        SeedHistory[Cold-start history seeding]
+        ScoreStore[(AsyncStorage activity-score history)]
+        History[4-day rolling history<br/>plus current PHQ-4 state]
+        PredStore[(AsyncStorage and SQLite predictions)]
+        Dashboard[MLDataDashboardScreen]
+    end
+
+    subgraph CloudML["Hosted FastAPI prediction service"]
+        Health[/health/]
+        Sample[/kaggle_sample/]
+        Stage1[/calculate_scores/<br/>MinMaxScaler plus 5 weight models]
+        Stage2[/predict_next_day/<br/>preprocessor plus XGBoost]
+        Models[(Feature list, scaler,<br/>weights, preprocessor and XGBoost)]
+    end
+
+    subgraph Outcomes["User-facing outputs"]
+        ScoreView[Today's activity scores:<br/>leisure, me-time, phone,<br/>sleep and social]
+        PredView[Tomorrow's PHQ-4 forecast]
+        RAGView[Prediction persisted for<br/>later RAG context and analytics]
+    end
+
+    Act --> Collector
+    Loc --> Collector
+    Unlock --> Collector
+    Calls --> Collector
+    Sleep --> Collector
+    HK --> Collector
+
+    Orchestrator --> Health
+    Orchestrator --> Collector
+    Collector --> Quality --> Raw35 --> Ordered18
+
+    Orchestrator --> SeedHistory
+    SeedHistory --> Sample
+    Ordered18 --> Stage1
+    Models --> Stage1
+
+    Stage1 --> ScoreStore
+    ScoreStore --> History
+    Sample --> History
+    Models --> Stage2
+    History --> Stage2
+
+    Stage2 --> PredStore
+    ScoreStore --> ScoreView
+    PredStore --> PredView
+    PredStore --> RAGView
+
+    Dashboard --> Orchestrator
+    Dashboard --> ScoreView
+    Dashboard --> PredView

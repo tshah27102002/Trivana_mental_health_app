@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trivana.app/schemas/wellness-context.schema.json",
+  "title": "WellnessContext",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "Tool output contract consumed by Vana at chat time. Precomputed daily summary + bounded risk flags + provenance.",
+  "required": ["userId", "dateRange", "today", "riskFlags", "recommendationHints", "safety", "provenance"],
+  "properties": {
+    "userId": { "type": "string", "minLength": 1 },
+    "dateRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["startDate", "endDate"],
+      "properties": {
+        "startDate": { "type": "string", "pattern": "^\\d{8}$" },
+        "endDate": { "type": "string", "pattern": "^\\d{8}$" }
+      }
+    },
+    "today": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scores", "signals"],
+      "properties": {
+        "scores": { "$ref": "#/$defs/ActivityScores" },
+        "signals": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Signal" }
+        }
+      }
+    },
+    "forecast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phq4Category", "predictedScores"],
+      "properties": {
+        "phq4Category": { "type": "number", "minimum": 0, "maximum": 3 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "predictedScores": { "$ref": "#/$defs/ActivityScores" }
+      }
+    },
+    "riskFlags": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/RiskFlag" }
+    },
+    "recommendationHints": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "maxItems": 10,
+      "description": "Short, non-medical coaching suggestions"
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["disclaimer"],
+      "properties": {
+        "disclaimer": { "type": "string", "minLength": 1 },
+        "escalationNote": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generatedAt", "dataQuality", "docIds"],
+      "properties": {
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "dataQuality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["collectionQuality", "missingData"],
+          "properties": {
+            "collectionQuality": { "type": "number", "minimum": 0, "maximum": 1 },
+            "missingData": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "docIds": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "DocStore IDs used to build this summary (for traceability)"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ActivityScores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["leisure", "me", "phone", "sleep", "social"],
+      "properties": {
+        "leisure": { "type": "number", "minimum": 0, "maximum": 1 },
+        "me": { "type": "number", "minimum": 0, "maximum": 1 },
+        "phone": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sleep": { "type": "number", "minimum": 0, "maximum": 1 },
+        "social": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "Signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "value", "unit"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "enum": [
+            "sleepHours",
+            "sleepDebtHours",
+            "screenTimeMinutes",
+            "unlockCount",
+            "socialMinutes",
+            "activityMinutes"
+          ]
+        },
+        "value": { "type": "number" },
+        "unit": { "type": "string" }
+      }
+    },
+    "RiskFlag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "severity", "evidence"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "enum": ["sleepDisruption", "highScreenTimeTrend", "isolationTrend"]
+        },
+        "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "evidence": {
+          "type": "object",
+          "description": "Explainable numbers/dates supporting the flag"
+        }
+      }
+    }
+  }
+}

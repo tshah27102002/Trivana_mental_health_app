@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1250" viewBox="0 0 2200 1250" role="img" aria-labelledby="title desc">
+  <title id="title">Trivana system architecture diagram</title>
+  <desc id="desc">Paper-style architecture diagram showing the Trivana mobile app, on-device Qwen chatbot, local RAG-driven wellness memory, cloud-assisted PHQ-4 forecasting, a support backend, and model-generated personalized interventions.</desc>
+  <defs>
+    <style>
+      .bg { fill: #fbfbfc; }
+      .frame { fill: #ffffff; stroke: #111827; stroke-width: 3.5; }
+      .panel-title { font-family: Helvetica, Arial, sans-serif; font-size: 34px; font-weight: 500; fill: #111827; }
+      .panel-sub { font-family: Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 400; fill: #374151; }
+      .body { font-family: Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 400; fill: #1f2937; }
+      .legend { font-family: Helvetica, Arial, sans-serif; font-size: 31px; font-weight: 500; fill: #111827; }
+      .legend-body { font-family: Helvetica, Arial, sans-serif; font-size: 25px; font-weight: 400; fill: #111827; }
+      .badge-text { font-family: Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 700; letter-spacing: 0.5px; }
+      .line { fill: none; stroke: #111827; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .line-red { fill: none; stroke: #ef4444; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16 12; }
+      .separator { stroke: #9ca3af; stroke-width: 1.8; }
+      .shadow { filter: drop-shadow(0 2px 5px rgba(17,24,39,0.08)); }
+    </style>
+    <marker id="arrow-black" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#111827"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="2200" height="1250"/>
+
+  <g class="shadow">
+    <rect class="frame" x="40" y="80" width="380" height="150"/>
+    <rect x="292" y="103" width="102" height="40" rx="20" fill="#dbeafe"/>
+    <text class="badge-text" x="343" y="129" text-anchor="middle" fill="#1d4ed8">USER</text>
+    <text class="panel-title" x="70" y="145">Global Profile</text>
+    <text class="panel-sub" x="70" y="190">(Onboarding, intro questionnaire,</text>
+    <text class="panel-sub" x="70" y="216">goals, preferences, permissions)</text>
+  </g>
+
+  <g class="shadow">
+    <rect class="frame" x="100" y="360" width="320" height="320"/>
+    <rect x="258" y="386" width="136" height="40" rx="20" fill="#ccfbf1"/>
+    <text class="badge-text" x="326" y="412" text-anchor="middle" fill="#0f766e">SENSE</text>
+    <text class="panel-title" x="130" y="438">Passive Sensor Data</text>
+    <text class="body" x="130" y="492">phone usage, unlocks,</text>
+    <text class="body" x="130" y="524">activity, sleep, health,</text>
+    <text class="body" x="130" y="556">location context,</text>
+    <text class="body" x="130" y="588">call patterns,</text>
+    <text class="body" x="130" y="620">background collection</text>
+  </g>
+
+  <g class="shadow">
+    <rect class="frame" x="520" y="330" width="500" height="320"/>
+    <rect x="840" y="356" width="126" height="40" rx="20" fill="#dbeafe"/>
+    <text class="badge-text" x="903" y="382" text-anchor="middle" fill="#1d4ed8">DB</text>
+    <text class="panel-title" x="770" y="430" text-anchor="middle">Local Behavioral Store</text>
+    <text class="panel-title" x="770" y="475" text-anchor="middle">+ On-device RAG Memory</text>
+    <text class="body" x="770" y="532" text-anchor="middle">SQLite, AsyncStorage, summaries,</text>
+    <text class="body" x="770" y="563" text-anchor="middle">semantic embeddings, local retrieval index</text>
+
+    <ellipse cx="900" cy="512" rx="42" ry="15" fill="none" stroke="#1e3a8a" stroke-width="4"/>
+    <path d="M858 512 v58 c0 8 19 15 42 15 c23 0 42-7 42-15 v-58" fill="none" stroke="#1e3a8a" stroke-width="4"/>
+    <path d="M858 541 c0 8 19 15 42 15 c23 0 42-7 42-15" fill="none" stroke="#1e3a8a" stroke-width="4"/>
+  </g>
+
+  <g class="shadow">
+    <rect class="frame" x="1160" y="90" width="430" height="145"/>
+    <rect x="1443" y="115" width="101" height="40" rx="20" fill="#fef3c7"/>
+    <text class="badge-text" x="1494" y="141" text-anchor="middle" fill="#b45309">AI</text>
+    <text class="panel-title" x="1375" y="160" text-anchor="middle">Chatbot Vana</text>
+    <text class="panel-sub" x="1375" y="204" text-anchor="middle">On-device Qwen 2.5 + local RAG context</text>
+  </g>
+
+  <g class="shadow">
+    <rect class="frame" x="1160" y="350" width="430" height="310"/>
+    <rect x="1436" y="376" width="115" height="40" rx="20" fill="#e0e7ff"/>
+    <text class="badge-text" x="1494" y="402" text-anchor="middle" fill="#4338ca">LOG</text>
+    <text class="panel-title" x="1375" y="435" text-anchor="middle">On-device Journal, Mood</text>
+    <text class="panel-title" x="1375" y="478" text-anchor="middle">&amp; Wellness Records</text>
+    <line class="separator" x1="1245" y1="514" x2="1505" y2="514"/>
+    <text class="body" x="1375" y="562" text-anchor="middle">stored locally: journals, therapy,</text>
+    <text class="body" x="1375" y="594" text-anchor="middle">mindfulness, mood logs, PHQ-4,</text>
+    <text class="body" x="1375" y="626" text-anchor="middle">predictions, conversation traces</text>
+  </g>
+
+  <g class="shadow">
+    <rect class="frame" x="1720" y="430" width="370" height="140"/>
+    <rect x="1940" y="455" width="118" height="40" rx="20" fill="#fee2e2"/>
+    <text class="badge-text" x="1999" y="481" text-anchor="middle" fill="#b91c1c">SELF</text>
+    <text class="panel-title" x="1905" y="507" text-anchor="middle">Mood Log &amp; PHQ-4</text>
+  </g>
+
+  <g class="shadow">
+    <rect class="frame" x="80" y="850" width="370" height="260"/>
+    <rect x="302" y="876" width="108" height="40" rx="20" fill="#fed7aa"/>
+    <text class="badge-text" x="356" y="902" text-anchor="middle" fill="#c2410c">ML</text>
+    <text class="panel-title" x="265" y="935" text-anchor="middle">Mental Health</text>
+    <text class="panel-title" x="265" y="978" text-anchor="middle">Forecaster</text>
+    <text class="panel-sub" x="265" y="1024" text-anchor="middle">Hosted FastAPI ML on Render</text>
+    <text class="body" x="265" y="1072" text-anchor="middle">18 features -&gt; 5 activity scores -&gt;</text>
+    <text class="body" x="265" y="1102" text-anchor="middle">next-day PHQ-4 prediction</text>
+  </g>
+
+  <g class="shadow">
+    <rect class="frame" x="550" y="860" width="320" height="230"/>
+    <rect x="738" y="886" width="98" height="40" rx="20" fill="#dcfce7"/>
+    <text class="badge-text" x="787" y="912" text-anchor="middle" fill="#15803d">API</text>
+    <text class="panel-title" x="710" y="960" text-anchor="middle">Cloud Support Backend</text>
+    <text class="panel-sub" x="710" y="1005" text-anchor="middle">Node.js / Vercel + MongoDB</text>
+    <text class="body" x="710" y="1048" text-anchor="middle">authentication, user account,</text>
+    <text class="body" x="710" y="1078" text-anchor="middle">optional cloud sync / backup</text>
+  </g>
+
+  <g class="shadow">
+    <rect class="frame" x="960" y="850" width="820" height="260"/>
+    <rect x="1600" y="876" width="124" height="40" rx="20" fill="#d1fae5"/>
+    <text class="badge-text" x="1662" y="902" text-anchor="middle" fill="#047857">CARE</text>
+    <text class="panel-title" x="1370" y="930" text-anchor="middle">Personalized Interventions</text>
+    <text class="panel-sub" x="1370" y="968" text-anchor="middle">generated by Vana from local RAG context</text>
+    <line class="separator" x1="1110" y1="996" x2="1630" y2="996"/>
+    <text class="body" x="1155" y="1052">journaling</text>
+    <text class="body" x="1365" y="1052">therapy</text>
+    <text class="body" x="1555" y="1052">mindfulness</text>
+    <text class="body" x="1155" y="1096">goals &amp; habits</text>
+    <text class="body" x="1365" y="1096">affirmations</text>
+    <text class="body" x="1555" y="1096">wellness cards / outside help</text>
+  </g>
+
+  <g class="shadow">
+    <rect class="frame" x="1640" y="30" width="520" height="250"/>
+    <text class="legend" x="1685" y="95">Legend</text>
+    <line class="separator" x1="1685" y1="118" x2="1860" y2="118"/>
+    <path class="line" d="M1690 175 H1805" marker-end="url(#arrow-black)"/>
+    <text class="legend-body" x="1835" y="186">Data Flow</text>
+    <path class="line-red" d="M1690 235 H1805" marker-end="url(#arrow-red)"/>
+    <text class="legend-body" x="1835" y="246">Intervention Trigger</text>
+  </g>
+
+  <path class="line" d="M420 155 H900"/>
+  <path class="line" d="M770 330 V155 H900"/>
+  <path class="line" d="M900 155 H1160" marker-end="url(#arrow-black)"/>
+  <path class="line" d="M900 155 V330" marker-end="url(#arrow-black)"/>
+  <path class="line" d="M1020 430 H1095 V235 H1160" marker-end="url(#arrow-black)"/>
+
+  <path class="line" d="M420 592 H520" marker-end="url(#arrow-black)"/>
+  <path class="line" d="M260 680 V850" marker-end="url(#arrow-black)"/>
+
+  <path class="line" d="M420 210 H450 V760 H710 V860" marker-end="url(#arrow-black)"/>
+
+  <path class="line" d="M1375 235 V300 H1610 V850" marker-end="url(#arrow-black)"/>
+  <path class="line" d="M1720 500 H1590" marker-end="url(#arrow-black)"/>
+  <path class="line" d="M1160 505 H1020" marker-end="url(#arrow-black)"/>
+
+  <path class="line-red" d="M450 1060 H520 V1135 H960 V1110" marker-end="url(#arrow-red)"/>
+  <path class="line-red" d="M1905 570 V980 H1780" marker-end="url(#arrow-red)"/>
+</svg>
